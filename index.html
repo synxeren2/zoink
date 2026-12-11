@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoink — Video İndir</title>
+<meta name="description" content="Zoink — YouTube ve desteklenen sitelerden video ve ses indirici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <a class="logo" href="#" aria-label="zoink ana sayfa">
+    <span class="logo-mark" aria-hidden="true"><img src="assets/logo.svg" alt="" width="34" height="34"></span>
+    <span>zoink<b>.</b></span><span class="beta">β</span>
+  </a>
+  <nav class="topnav" aria-label="Üst menü">
+    <a href="#queue-section">Kuyruk</a>
+    <a href="#gecmis">Geçmiş</a>
+    <a class="nav-btn" href="#" onclick="return false" aria-label="GitHub (yakında)">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 class="sr-only">Zoink — video indir</h1>
+    <div class="hero-mascot"><img src="assets/mascot.svg" alt="" width="320" height="240"></div>
+
+    <form id="url-form" class="pill" autocomplete="off" novalidate>
+      <span class="pill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      </span>
+      <label class="sr-only" for="url-input">YouTube linki</label>
+      <input id="url-input" type="url" inputmode="url" placeholder="YouTube linkini yapıştır..." aria-label="YouTube linki">
+      <button type="button" id="clear-btn" class="pill-btn icon-only" aria-label="Linki temizle" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <button type="button" id="paste-btn" class="pill-btn" aria-label="Panodan yapıştır">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        Yapıştır
+      </button>
+      <button type="submit" id="submit-btn" class="pill-btn primary" aria-label="Linki analiz et">
+        Analiz Et
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="hint"><kbd>Ctrl</kbd> + <kbd>V</kbd> ile yapıştırın, analiz otomatik başlasın.</p>
+    <p id="url-error" class="url-error" role="alert" hidden></p>
+
+    <div class="modes" role="tablist" aria-label="İndirme modu">
+      <button type="button" class="mode active" data-mode="auto" role="tab" aria-selected="true">Otomatik</button>
+      <button type="button" class="mode" data-mode="video" role="tab" aria-selected="false">Video</button>
+      <button type="button" class="mode" data-mode="audio" role="tab" aria-selected="false">Ses (MP3)</button>
+      <button type="button" class="mode" data-mode="subtitle" role="tab" aria-selected="false">Altyazı</button>
+      <button type="button" class="mode" data-mode="thumbnail" role="tab" aria-selected="false">Kapak</button>
+    </div>
+
+    <div id="loading" class="loading" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Video bulunuyor...</p>
+      <div class="skeleton-row"><div class="skel wide"></div><div class="skel"></div><div class="skel"></div></div>
+    </div>
+
+    <section id="result-section" class="result glass" hidden aria-live="polite">
+      <div class="result-top">
+        <div class="thumb-wrap">
+          <img id="video-thumb" alt="Video küçük resmi" loading="lazy">
+          <span id="thumb-mode" class="thumb-mode">VIDEO</span>
+        </div>
+        <div class="result-meta">
+          <h2 id="video-title">Video bulundu</h2>
+          <p id="video-author" class="author">Kanal bilgisi alınıyor...</p>
+          <p id="video-meta" class="meta-line"></p>
+          <button type="button" id="change-btn" class="link-btn">↺ Farklı video dene</button>
+        </div>
+      </div>
+
+      <div class="format-head">
+        <h3>Format seçin</h3>
+        <span id="selected-info" class="selected-info"></span>
+      </div>
+      <div id="format-grid" class="format-grid" role="radiogroup" aria-label="Format seçenekleri"></div>
+
+      <label class="local-toggle">
+        <input type="checkbox" id="local-toggle">
+        <span>Önce sunucuyu dene</span>
+      </label>
+
+      <label class="proxy-label" for="proxy-select">İndirme yolu (proxy)</label>
+      <select id="proxy-select" class="proxy-select" aria-label="İndirme yolu (proxy)">
+        <option value="auto">Otomatik (hepsini dene)</option>
+        <option value="local">Sunucu (yt-dlp)</option>
+        <option value="provider">Alternatif sağlayıcı (yedek yol)</option>
+        <option value="piped-ducks">Piped · ducks.party</option>
+        <option value="piped-coffee">Piped · private.coffee</option>
+        <option value="invidious">Invidious (ses ağırlıklı)</option>
+        <option value="cobalt">Cobalt</option>
+      </select>
+
+      <button type="button" id="download-btn" class="download-btn" aria-label="Seçili formatı indir">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span id="download-btn-text">İNDİR</span>
+      </button>
+      <button type="button" id="queue-add-btn" class="queue-add-btn" aria-label="Bu videoyu indirme kuyruğuna ekle">+ Kuyruğa ekle</button>
+      <p id="download-note" class="download-note"></p>
+    </section>
+
+    <section id="playlist-section" class="result glass playlist-section" hidden aria-live="polite">
+      <p class="playlist-kicker">Playlist</p>
+      <h2 id="playlist-title" class="playlist-title">Playlist bulundu</h2>
+      <p id="playlist-summary" class="meta-line"></p>
+      <p id="playlist-truncated-note" class="playlist-note" hidden></p>
+      <div class="playlist-actions">
+        <button type="button" id="playlist-select-all-btn" class="btn-secondary small-btn">Tümünü seç</button>
+        <button type="button" id="playlist-select-none-btn" class="btn-secondary small-btn">Hiçbirini seçme</button>
+      </div>
+      <div id="playlist-list" class="playlist-list"></div>
+      <button type="button" id="playlist-add-btn" class="download-btn">Seçilenleri kuyruğa ekle</button>
+      <p class="download-note">Öğeler; Otomatik/Video/Ses/Altyazı/Kapak modunuz ve varsayılan kalite/bitrate/altyazı dili ile kuyruğa eklenir. Kuyruk sunucu üzerinden çalışır.</p>
+    </section>
+  </section>
+
+  <section id="queue-section" class="how glass queue-section">
+    <h2>Kuyruk</h2>
+    <p class="queue-intro">Kuyruk sunucu üzerinden çalışır.</p>
+    <label class="queue-label" for="bulk-input">Toplu link <small>(her satıra bir link)</small></label>
+    <textarea id="bulk-input" class="bulk-input" rows="4" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
+    <div class="queue-toolbar">
+      <button type="button" id="bulk-add-btn" class="btn-secondary">Listeyi ekle</button>
+      <button type="button" id="queue-start-btn" class="btn-primary">Kuyruğu başlat</button>
+    </div>
+    <p id="queue-note" class="queue-note" role="alert" hidden></p>
+    <div id="queue-list" class="queue-list"></div>
+    <p id="queue-empty" class="empty-note">Kuyruk boş.</p>
+  </section>
+
+  <p id="desteklenen" class="services-line">YouTube · TikTok · Instagram · X · SoundCloud · Vimeo …</p>
+
+  <section id="gecmis" class="how glass">
+    <h2>Geçmiş</h2>
+    <div id="history-list" class="history-list"></div>
+    <p id="history-empty" class="empty-note">Henüz kayıt yok.</p>
+    <div class="modal-actions spread">
+      <button type="button" id="clear-history-btn" class="btn-danger">Geçmişi temizle</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-row">
+    <span class="logo small"><span class="logo-mark"><img src="assets/logo.svg" alt="" width="28" height="28"></span> zoink<b>.</b></span>
+    <nav class="foot-links" aria-label="Alt bilgi"><a href="#terms">Şartlar</a><a href="#terms">Gizlilik</a><a href="#terms">Hakkında</a></nav>
+  </div>
+  <details id="terms" class="terms">
+    <summary>Kullanım Şartları ve Gizlilik</summary>
+    <div class="terms-body">
+      <h3>Kullanım şartları</h3>
+      <ol>
+        <li><strong>Kişisel kullanım:</strong> Bu araç yalnızca kişisel ve eğitim amaçlı kullanım ile; sahibi olduğunuz ya da indirme izniniz bulunan içerikler için sunulmaktadır.</li>
+        <li><strong>Telif hakkı sorumluluğu kullanıcıdadır:</strong> İndirdiğiniz içerik üzerindeki haklar içerik sahiplerine aittir. İzniniz olmayan içerikleri indirmeyin; içerik sahiplerini destekleyin. Telif ihlallerinden doğan sorumluluk kullanıcıya aittir.</li>
+        <li><strong>İçerik sunucuda kalıcı saklanmaz:</strong> İndirilen dosyalar yalnızca iş başına geçici klasörde tutulur ve varsayılan 15 dakika sonra (sunucu ayarı: <code>JOB_TTL_MINUTES</code>) otomatik olarak silinir; indirme tamamlandıktan sonra dosyalarınız sunucuda kalıcı bir arşiv oluşturmaz.</li>
+        <li><strong>Kötüye kullanımda erişim kısıtlanabilir:</strong> Aşırı sıklıkta istek gönderme, otomasyonla suistimal ya da sınırları delme girişimlerinde erişim hız limitleriyle yavaşlatılabilir veya engellenebilir.</li>
+        <li><strong>“Olduğu gibi” hizmet:</strong> Bu hizmet, kesintisiz ya da hatasız olacağı garantisi verilmeden “olduğu gibi” sunulur; kullanılabilirlik, hız ve desteklenen siteler değişebilir.</li>
+        <li><strong>Telif / DMCA bildirimleri:</strong> Telif hakkınızın ihlal edildiğini düşünüyorsanız aşağıdaki iletişim adresinden bildirin: <a href="mailto:telif@ornek-site.com">telif@ornek-site.com</a> <em>(PLACEHOLDER adres — site sahibi bunu gerçek iletişim adresiyle değiştirmelidir)</em>.</li>
+      </ol>
+      <h3>Gizlilik (kısa not)</h3>
+      <p>IP adresleri yalnızca hız limiti sayacı için bellekte tutulur (dakika başına iş/info sayısı): loglanmaz, diske ya da kalıcı depoya yazılmaz ve iş kayıtlarına eklenmez. Sayaç kayıtları bir dakikalık pencere dolunca ve periyodik temizlikte silinir. İndirme geçmişi yalnızca kendi tarayıcınızda saklanır.</p>
+      <h3>Hakkında</h3>
+      <p>zoink, YouTube ve diğer desteklenen sitelerden video/ses/altyazı/kapak indirmeye yarayan bağımsız bir araçtır; YouTube / Google ile bağlantısı yoktur.</p>
+    </div>
+  </details>
+</footer>
+
+<div id="toast-container" class="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

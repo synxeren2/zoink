@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.env
+*.log
+*.part
+.venv/
+ytvenv/
+.vscode/
+.idea/
+# yt-dlp ara çıktıları (f137/f140/f251 vb. birleştirme parçaları)
+*.f[0-9]*.mp4
+*.f[0-9]*.m4a
+*.f[0-9]*.webm
+*.ytdl
