@@ -12,3 +12,6 @@ ytvenv/
 *.f[0-9]*.m4a
 *.f[0-9]*.webm
 *.ytdl
+
+.vercel
+.env*
