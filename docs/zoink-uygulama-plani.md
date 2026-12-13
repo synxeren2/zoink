@@ -339,6 +339,27 @@ O durumda Faz B, Yol 2 ile yeniden yazılır; APK boyutu kabul kriteri ABI-split
 "arm64 < 50 MB" olarak güncellenir ve F-Droid NonFreeNet etiketi göze alınır.
 **İki motor aynı anda yazılmaz** — bu, kapsam patlamasını önlemek için kesin kuraldır.
 
+> **Durum notu (13 Ara 2026, Faz B motor turu):** Yol 1 motoru entegre edildi —
+> NewPipeExtractor v0.27.1 (JitPack, build `ok`, commit `6ce85c1…`) + `OkHttpDownloader`
+> ile analiz; saf domain seçim mantığı (`FormatSelector`: extractor'daki **tüm**
+> yükseklikler/bitrate kombinasyonları, her satırda kesin/yaklaşık/bilinmiyor boyut);
+> foreground service (`dataSync`) ile OkHttp akış indirme, `MediaExtractor`/`MediaMuxer`
+> kopyalama-remux (çıktı video+ses track probe'u ile doğrulanır, sessiz video kapısı),
+> `MediaStore` çıktısı (`Downloads/Zoink` / `Music/Zoink`), bildirimden/ekrandan iptal ve
+> Türkçe hata çevirisi. Birim testler (URL ayrıştırma, seçim/boyut kuralları, hata çevirisi)
+> CI'da koşar: ilk koşulardaki Maven Central `429` rate-limit'i, Google Maven aynası +
+> 3 denemeli tekrar ile aşıldı. **CI kanıtı:**
+> [49121350016](https://github.com/synxeren2/zoink/actions/runs/49121350016) (yeşil:
+> `testDebugUnitTest` + `assembleDebug`). Debug APK boyutu **11.818.512 bayt (~11,3 MB)**;
+> release/arm64 ölçümü release turundadır. **Lisans:** köke GPL-3.0 `LICENSE` eklendi —
+> NewPipeExtractor GPL-3.0 olduğundan repo GPL-3.0 ile yayımlanır (§8.2'deki açık karar
+> bu turda "GPL ile devam" yönünde uygulandı; kullanıcı aksini isterse motor kararı
+> yeniden açılır). **Cihaz testi BEKLİYOR (bu turda yapılamadı):** `adb devices` boş
+> döndü (telefon bağlı değil); `cECD87asNEo` 720p çift + kısa video 360p kanıtı, cihaz
+> bağlandığında yapılacak turda kapanacak — Faz B'nin kanıt kapısı o tura kadar açık
+> sayılır, çıpa kriteri (§3.3) o kanıta bağlıdır. Kuyruk/Geçmiş dolması, küçük resim
+> (Coil) ve URL tazeleme Faz D kalemleridir.
+
 > Not: MVP'de çoklu-site paritesi (TikTok vb.) şart koşulursa karar otomatik olarak
 > Yol 2'ye döner. Bu, kullanıcının vereceği açık bir karardır (§9).
 
