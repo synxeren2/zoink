@@ -75,7 +75,7 @@ async fn sidecar_first_line(app: &tauri::AppHandle, name: &str, arg: &str) -> Op
 
 /// Standart process ile çalıştırıp ilk anlamlı satırı al (stdout,
 /// boşsa stderr — bazı ffmpeg derlemeleri sürümü stderr'e yazar).
-fn run_first_line<P: AsRef<std::path::Path>>(program: P, arg: &str) -> Option<String> {
+fn run_first_line<P: AsRef<std::ffi::OsStr>>(program: P, arg: &str) -> Option<String> {
     let output = StdCommand::new(program).arg(arg).output().ok()?;
     if !output.status.success() {
         return None;
