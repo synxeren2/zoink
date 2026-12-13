@@ -819,6 +819,25 @@ buton altında yazılır). İmzasız exe uyarısı için "Windows uyarısını g
 
 ### Faz F — CI ile Release otomasyonu
 
+> **Durum (13 Ara 2026, ilk sürüm — tam otomasyon değil):** `tag -> release`
+> otomasyonunun **iskeleti yapıldı** ve `v0.1.0` için uçtan uca çalıştırıldı.
+> `.github/workflows/release.yml` (commit `c10b6c5`): `push` tag `v*.*.*` ve
+> `workflow_dispatch` (`tag=v0.1.0`, `prerelease=true`) tetikleyicili; Android ve
+> Windows işleri paralel derlenir, `publish` işi `softprops/action-gh-release@v2`
+> ile tek prerelease oluşturur/günceller. Çalıştırma:
+> https://github.com/synxeren2/zoink/actions/runs/49112482831 (yeşil) →
+> https://github.com/synxeren2/zoink/releases/tag/v0.1.0 — asset'ler API ile
+> doğrulandı (indirme yapılmadı): `zoink-android-v0.1.0-debug.apk` (9.481.669 bayt),
+> `zoink-windows-v0.1.0-setup.exe` (126.876.074 bayt),
+> `zoink-windows-v0.1.0-portable.zip` (166.746.157 bayt).
+> **Henüz yok (tam otomasyona kalanlar):** Android release imzalama/keystore
+> secret akışı ve Windows imzalama (APK debug, exe imzasız yayımlandı),
+> `SHA256SUMS` asset'i, draft + insan onayı adımı, CI maskot/ikon asset kontrolü,
+> README "Sürüm çıkarma" yönergesi ve ikinci test tag'iyle tekrar kanıtı.
+> Tag-push yolu tanımlıdır ancak ilk sürüm `workflow_dispatch` ile çıkarıldı;
+> mevcut `android.yml`/`windows.yml` adımları release workflow'una kopyalanmıştır
+> (ortak composite action'a refactor ileride drift riskini azaltır).
+
 **Kapsam:** §6.1'deki `release.yml`: tag → Android APK + Windows NSIS/portable zip +
 SHA256SUMS, draft release; imzalama altyapısı yer tutucusu (Windows) ve Android
 upload-keystore secret akışı belgelidir. README'ye "Sürüm çıkarma" bölümü eklenir.
