@@ -1,0 +1,7 @@
+# Sidecar binary'leri buraya hedef-üçlüsü adıyla konur, ÖRN:
+#   yt-dlp-x86_64-pc-windows-msvc.exe
+#   ffmpeg-x86_64-pc-windows-msvc.exe
+#   ffprobe-x86_64-pc-windows-msvc.exe
+# Bu dosyalar repo'ya COMMIT'LENMEZ (bkz. ../../.gitignore).
+# CI (.github/workflows/windows.yml) pinli sürümleri indirip buraya koyar;
+# yerel geliştirmede README.md'deki adımlar izlenir.

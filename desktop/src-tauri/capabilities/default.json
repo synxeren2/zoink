@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Zoink ana pencere yetenekleri. Faz C iskeletinde shell izinleri yalnızca araç sürüm kontrolleriyle (yt-dlp --version / ffmpeg -version / ffprobe -version) sınırlıdır; tam indirme motoru adımında Rust tarafında genişletilecektir.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        { "name": "binaries/yt-dlp", "sidecar": true, "args": ["--version"] },
+        { "name": "binaries/ffmpeg", "sidecar": true, "args": ["-version"] },
+        { "name": "binaries/ffprobe", "sidecar": true, "args": ["-version"] }
+      ]
+    },
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        { "name": "binaries/yt-dlp", "sidecar": true, "args": ["--version"] },
+        { "name": "binaries/ffmpeg", "sidecar": true, "args": ["-version"] },
+        { "name": "binaries/ffprobe", "sidecar": true, "args": ["-version"] }
+      ]
+    }
+  ]
+}

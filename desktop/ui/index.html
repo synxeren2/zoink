@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zoink. — Masaüstü iskeleti (Faz C)</title>
+<meta name="description" content="Zoink Windows uygulaması iskeleti: gömülü araç sürümlerini doğrular. İndirme motoru sonraki adımda.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <span class="logo" aria-label="zoink">
+    <span class="logo-mark" aria-hidden="true"><img src="assets/logo.svg" alt="" width="34" height="34"></span>
+    <span>zoink<b>.</b></span>
+  </span>
+  <span class="topnav"><span class="nav-btn skeleton-badge">Faz C iskeleti</span></span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-mascot"><img src="assets/mascot.svg" alt="Zoink maskotu" width="320" height="240"></div>
+    <h1 class="app-title">zoink<span class="dot">.</span></h1>
+    <p class="hint">Masaüstü iskeleti: indirme motoru henüz yok. Bu ekran yalnızca gömülü araçların (sidecar) çalıştığını kanıtlar.</p>
+
+    <form id="url-form" class="pill" autocomplete="off" novalidate>
+      <span class="pill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      </span>
+      <label class="sr-only" for="url-input">Bağlantı alanı (iskelette pasif)</label>
+      <input id="url-input" type="url" inputmode="url" placeholder="Bağlantı alanı — indirme motoru sonraki adımda" aria-label="Bağlantı alanı (henüz indirme yok)">
+      <button type="submit" id="check-btn" class="pill-btn primary">
+        Araçları kontrol et
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="hint">URL alanı bu iskelette <strong>pasif</strong>dir; buton bağlantıyı indirmez, yalnızca yt-dlp ve ffmpeg sürümlerini sorar.</p>
+
+    <section id="tools-section" class="result glass" hidden aria-live="polite">
+      <div class="format-head">
+        <h3>Kurulu araçlar</h3>
+        <span id="tools-summary" class="selected-info"></span>
+      </div>
+      <div class="tools-list">
+        <div class="tool-row">
+          <span class="tool-name">yt-dlp</span>
+          <span id="tool-ytdlp" class="tool-status">—</span>
+        </div>
+        <div class="tool-row">
+          <span class="tool-name">ffmpeg</span>
+          <span id="tool-ffmpeg" class="tool-status">—</span>
+        </div>
+      </div>
+      <p id="tools-note" class="download-note"></p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-row">
+    <span class="logo small"><span class="logo-mark"><img src="assets/logo.svg" alt="" width="28" height="28"></span> zoink<b>.</b></span>
+    <span class="foot-note">Windows iskeleti · Tauri v2 · indirme motoru sonraki adım</span>
+  </div>
+</footer>
+
+<div id="toast-container" class="toasts" aria-live="polite"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

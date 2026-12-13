@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Zoink kedisi, patisini lime indirme butonunun üstüne koymuş oturuyor">
+  <title>Zoink maskotu</title>
+  <!-- Kuyruk: gövdenin arkasından solda kıvrık görünür -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 144C40 156 28 178 34 198C40 214 56 221 76 221L66 203C50 199 42 186 48 168C51 157 56 150 62 144Z"/>
+  </g>
+  <!-- Gövde: oturan kedi, üç çeyrek -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 116C54 132 42 154 40 178C38 202 56 218 88 219C120 220 152 214 166 196C178 180 178 152 164 132C154 118 138 110 118 110C98 110 80 108 70 116Z"/>
+  </g>
+  <!-- İndirme butonu: lime karenin üstünde koyu ok -->
+  <g transform="rotate(-8 242 158)">
+    <rect x="188" y="104" width="108" height="108" rx="26" fill="#BFFF2E" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M232 122h20v32h17l-27 33-27-33h17Z" fill="#0B101E"/>
+  </g>
+  <!-- Kalça çizgisi -->
+  <path d="M60 150C54 172 64 196 86 205" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Arka ayak: kalçadan öne uzanan pati -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 203C68 196 88 197 96 205C99 212 93 218 80 219L62 218C53 216 49 209 54 203Z"/>
+  </g>
+  <!-- Uzak ön ayak: gövdeyi destekliyor -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 156C100 176 100 194 102 204C103 212 109 216 118 216C127 216 132 211 131 202C130 188 128 172 126 156C118 150 108 150 101 156Z"/>
+  </g>
+  <path d="M111 204v8M121 204v8" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Kulaklar: başın arkasından çıkar (tabanları kafa taslağının altında kalır) -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 64L64 12L93 41"/>
+    <path d="M184 64L168 12L141 41"/>
+  </g>
+  <!-- Baş: yuvarlak kafa -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 48C88 36 140 36 166 48C180 56 188 72 190 88L196 100C188 106 183 112 180 118C170 130 146 138 118 138C90 138 66 130 56 118C53 112 48 106 40 100C43 80 50 60 64 48Z"/>
+  </g>
+  <!-- Kapalı mutlu gözler -->
+  <path d="M84 91L98 78L112 91M134 88L146 77L158 88" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Burun ve ağız -->
+  <path d="M117 97h12l-6 8Z" fill="#FFFFFF"/>
+  <path d="M110 114Q116 121 122 115Q128 121 134 114" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bıyıklar -->
+  <path d="M66 92L30 86M64 101L27 101M67 110L33 118M174 88L202 80M176 97L200 96M174 106L194 114" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Yakın ön ayak: butonun üst kenarında, parmaklar ön yüze sarkıyor -->
+  <g fill="#0B101E" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 140C182 124 194 108 203 98C211 89 222 92 226 102C230 112 226 124 216 128C208 131 200 129 195 124C187 137 180 154 175 174C168 160 166 150 170 140Z"/>
+  </g>
+</svg>

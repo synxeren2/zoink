@@ -1,0 +1,11 @@
+# Node / Tauri build artefacts
+node_modules/
+src-tauri/target/
+# Tauri build'de üretilen şema klasörü
+src-tauri/gen/
+
+# Sidecar binary'leri repo'ya girmez (büyük). CI indirir, yerel geliştirmede
+# elle indirilir (bkz. README.md). Hedef üçlüsü adlandırması zorunludur:
+# örn. yt-dlp-x86_64-pc-windows-msvc.exe
+src-tauri/binaries/*.exe
+binaries/*.exe
