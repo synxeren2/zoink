@@ -730,6 +730,9 @@ bağlanabilir; indirme yoktur.
 > Kalan Faz A kalemleri — gerçek cihaz/emülatörde açılış + ekran görüntüleri, launcher maske
 > kırpma ve monochrome kontrolü, legacy PNG mipmap seti, splash cilası — Faz B/D cihaz
 > turuna devredilmiştir. İndirme motoru (NewPipeExtractor + MediaMuxer kanıtı) Faz B'de bekliyor.
+> CI kanıtı: ilk koşu `gradle.properties` eksikliğiyle düştü, düzeltme sonrası koşu
+> [49107999751](https://github.com/synxeren2/zoink/actions/runs/49107999751) başarıyla tamamlandı
+> (debug APK artifact'ı `zoink-android-debug`).
 
 ### Faz B — Android indirme motoru + MediaMuxer (kanıt fazı)
 
