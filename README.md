@@ -198,6 +198,10 @@ youtube-indir/
 - **Kapak .webp indi:** Ortamda ffmpeg yoksa kapak JPG'ye çevrilemez; orijinal görsel (örn. .webp) aynen indirilir. JPG için ffmpeg kurun.
 - **YouTube dışı link açılmıyor:** Çoklu site yalnızca yerel sunucuyla çalışır; `python backend/server.py` çalışmıyorsa başlatın. Bazı siteler bot/giriş duvarı verebilir (hata mesajındaki yt-dlp satırına bakın).
 
+## Android uygulaması (Faz A iskeleti)
+
+`android/` altında Kotlin + Jetpack Compose (Material 3) iskeleti bulunur; ayrıntılar ve pinli sürüm seti [`android/README.md`](android/README.md) içindedir. Bu fazda gerçek indirme motoru yoktur (Faz B). Debug APK, GitHub Actions (`android.yml`) koşusunda **`zoink-android-debug`** artifact'ı olarak üretilir; yerelden derlemek için JDK 17 + Android SDK ile `./gradlew :app:assembleDebug` çalıştırılır.
+
 ## Yasal not
 
 Sahibi olmadığınız içerikleri indirmek telif hakkı ihlali olabilir. Bu aracı yalnızca kendi içeriğiniz veya indirme izniniz olan videolar için, kişisel kullanım amacıyla kullanın. Sitedeki şartlar bölümündeki telif iletişim adresi (`telif@ornek-site.com`) bir **PLACEHOLDER**'dır; yayın öncesi gerçek adresinizle değiştirin (bkz. Faz 4 bölümü).
