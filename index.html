@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zoink — Video İndir</title>
-<meta name="description" content="Zoink — YouTube ve desteklenen sitelerden video ve ses indirici.">
+<title>Zoink — Linki yapıştır. Zoink’la.</title>
+<meta name="description" content="Zoink — Android ve Windows için hızlı video indirici. v0.1.0 erken sürüm: arayüz iskeletleri yayımlandı, indirme motorları geliştirme aşamasında.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,145 +15,281 @@
 <div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid"></div></div>
 
 <header class="topbar">
-  <a class="logo" href="#" aria-label="zoink ana sayfa">
+  <a class="logo" href="#ust" aria-label="zoink ana sayfa">
     <span class="logo-mark" aria-hidden="true"><img src="assets/logo.svg" alt="" width="34" height="34"></span>
-    <span>zoink<b>.</b></span><span class="beta">β</span>
+    <span>zoink<b>.</b></span>
   </a>
   <nav class="topnav" aria-label="Üst menü">
-    <a href="#queue-section">Kuyruk</a>
-    <a href="#gecmis">Geçmiş</a>
-    <a class="nav-btn" href="https://github.com/synxeren2/zoink" target="_blank" rel="noopener" aria-label="GitHub deposu">GitHub</a>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#ekranlar">Ekranlar</a>
+    <a class="nav-btn" href="https://github.com/synxeren2/zoink" target="_blank" rel="noopener" aria-label="GitHub deposu (yeni sekmede açılır)">GitHub</a>
   </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <h1 class="sr-only">Zoink — video indir</h1>
-    <div class="hero-mascot"><img src="assets/mascot.svg" alt="" width="320" height="240"></div>
+<main id="ust">
+  <!-- Hero -->
+  <section class="hero wrap">
+    <p class="hero-badge">v0.1.0 · erken sürüm</p>
+    <h1>Linki yapıştır. Zoink’la.</h1>
+    <p class="lede">Android ve Windows için hızlı video indirici — indirme, kendi cihazında olur.</p>
 
-    <form id="url-form" class="pill" autocomplete="off" novalidate>
-      <span class="pill-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-      </span>
-      <label class="sr-only" for="url-input">YouTube linki</label>
-      <input id="url-input" type="url" inputmode="url" placeholder="YouTube linkini yapıştır..." aria-label="YouTube linki">
-      <button type="button" id="clear-btn" class="pill-btn icon-only" aria-label="Linki temizle" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <button type="button" id="paste-btn" class="pill-btn" aria-label="Panodan yapıştır">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-        Yapıştır
-      </button>
-      <button type="submit" id="submit-btn" class="pill-btn primary" aria-label="Linki analiz et">
-        Analiz Et
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </form>
-    <p class="hint"><kbd>Ctrl</kbd> + <kbd>V</kbd> ile yapıştırın, analiz otomatik başlasın.</p>
-    <p id="url-error" class="url-error" role="alert" hidden></p>
-
-    <div class="modes" role="tablist" aria-label="İndirme modu">
-      <button type="button" class="mode active" data-mode="auto" role="tab" aria-selected="true">Otomatik</button>
-      <button type="button" class="mode" data-mode="video" role="tab" aria-selected="false">Video</button>
-      <button type="button" class="mode" data-mode="audio" role="tab" aria-selected="false">Ses (MP3)</button>
-      <button type="button" class="mode" data-mode="subtitle" role="tab" aria-selected="false">Altyazı</button>
-      <button type="button" class="mode" data-mode="thumbnail" role="tab" aria-selected="false">Kapak</button>
+    <div class="download-row">
+      <div class="dl-item">
+        <a class="btn-download btn-lime" href="https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-android-v0.1.0-debug.apk" aria-label="Zoink Android APK indir (v0.1.0)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Android için indir
+        </a>
+        <span class="dl-note">APK · v0.1.0</span>
+      </div>
+      <div class="dl-item">
+        <a class="btn-download btn-outline-download" href="https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-windows-v0.1.0-setup.exe" aria-label="Zoink Windows kurulumunu indir (v0.1.0)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Windows için indir
+        </a>
+        <span class="dl-note">121 MB · Windows 10/11</span>
+      </div>
     </div>
+    <p class="honest-note">Erken sürüm notu: arayüz iskeletleri yayımlandı; indirme motorları geliştiriliyor. <a href="https://github.com/synxeren2/zoink/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 sürüm sayfası</a></p>
 
-    <div id="loading" class="loading" hidden aria-live="polite">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Video bulunuyor...</p>
-      <div class="skeleton-row"><div class="skel wide"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="hero-stage">
+      <!-- Telefon mockup: Android ana ekranı (ZoinkApp AnalyzeScreen) -->
+      <div class="phone-mock hero-phone" role="img" aria-label="Android uygulamasının ana ekranı mockup’ı: üstte zoink başlığı, YouTube linki alanı, Yapıştır ve lime Analiz Et butonları, Video, Ses, Altyazı ve Kapak mod çipleri, örnek sonuç kartı ve Ana, Kuyruk, Geçmiş alt navigasyonu.">
+        <div class="phone-screen" aria-hidden="true">
+          <div class="ph-status"><span>21:47</span><span class="ph-status-icons"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="ph-battery"><i></i></span></span></div>
+          <div class="ph-appbar"><img src="assets/logo.svg" alt="" width="28" height="28"><span>zoink<b>.</b></span></div>
+          <div class="ph-body">
+            <p class="ph-title">Linki yapıştır. Zoink’la.</p>
+            <p class="ph-sub">YouTube linkini aşağıya yapıştır, modu seç, Analiz Et’e bas.</p>
+            <div class="ph-field"><span class="ph-field-label">YouTube linki yapıştır</span><span class="ph-field-value">youtube.com/watch?v=...</span></div>
+            <div class="ph-actions"><span class="ph-btn ph-btn-ghost">Yapıştır</span><span class="ph-btn ph-btn-lime">Analiz Et</span></div>
+            <p class="ph-label">Mod</p>
+            <div class="ph-chips">
+              <span class="ph-chip selected"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6"/></svg>Video</span>
+              <span class="ph-chip">Ses</span>
+              <span class="ph-chip disabled">Altyazı</span>
+              <span class="ph-chip disabled">Kapak</span>
+            </div>
+            <p class="ph-note">Altyazı ve Kapak bu fazda pasif; sonraki fazlarda açılacak.</p>
+            <div class="ph-result">
+              <div class="ph-thumb"><span class="ph-play"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg></span></div>
+              <p class="ph-result-title">Örnek video başlığı</p>
+              <p class="ph-result-meta">MP4 · 720p · örnek sonuç kartı</p>
+            </div>
+          </div>
+          <div class="ph-nav">
+            <span class="ph-nav-item selected"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 9.5V21h14V9.5"/></svg></span>Ana</span>
+            <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Kuyruk</span>
+            <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Geçmiş</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Windows pencere mockup: desktop/ui iskeleti -->
+      <div class="win-mock hero-win" role="img" aria-label="Windows uygulamasının pencere mockup’ı: zoink başlığı, maskot, pasif bağlantı alanı, Araçları kontrol et butonu ve Kurulu araçlar satırlarında yt-dlp 2026.12.12 ile ffmpeg N-129927 sürümleri.">
+        <div aria-hidden="true">
+          <div class="win-titlebar">
+            <img src="assets/favicon.svg" alt="" width="18" height="18"><span>zoink</span>
+            <span class="win-controls"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="8" height="8"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l8 8M10 2l-8 8"/></svg></span>
+          </div>
+          <div class="win-body">
+            <div class="win-hero">
+              <img src="assets/mascot.svg" alt="" width="320" height="240">
+              <p class="win-app-title">zoink<span class="dot">.</span></p>
+              <p class="win-hint">Masaüstü iskeleti: indirme motoru henüz yok. Bu ekran yalnızca gömülü araçların çalıştığını kanıtlar.</p>
+            </div>
+            <div class="win-pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+              <span class="win-pill-text">Bağlantı alanı — indirme motoru sonraki adımda</span>
+              <span class="win-pill-btn">Araçları kontrol et</span>
+            </div>
+            <p class="win-note">URL alanı bu iskelette pasiftir; buton bağlantıyı indirmez, yalnızca yt-dlp ve ffmpeg sürümlerini sorar.</p>
+            <div class="win-tools">
+              <div class="win-tools-head"><span>Kurulu araçlar</span><span class="win-tools-summary">2/2 araç hazır</span></div>
+              <div class="win-tool-row"><span class="win-tool-name">yt-dlp</span><span class="win-tool-status">2026.12.12 · gömülü sidecar</span></div>
+              <div class="win-tool-row"><span class="win-tool-name">ffmpeg</span><span class="win-tool-status">N-129927-g09108af8f4 · gömülü sidecar</span></div>
+              <p class="win-tools-note">İki araç da çalışıyor. İndirme motoru bir sonraki adımda bu komutların üstüne kurulacak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <section id="result-section" class="result glass" hidden aria-live="polite">
-      <div class="result-top">
-        <div class="thumb-wrap">
-          <img id="video-thumb" alt="Video küçük resmi" loading="lazy">
-          <span id="thumb-mode" class="thumb-mode">VIDEO</span>
-        </div>
-        <div class="result-meta">
-          <h2 id="video-title">Video bulundu</h2>
-          <p id="video-author" class="author">Kanal bilgisi alınıyor...</p>
-          <p id="video-meta" class="meta-line"></p>
-          <button type="button" id="change-btn" class="link-btn">↺ Farklı video dene</button>
-        </div>
-      </div>
-
-      <div class="format-head">
-        <h3>Format seçin</h3>
-        <span id="selected-info" class="selected-info"></span>
-      </div>
-      <div id="format-grid" class="format-grid" role="radiogroup" aria-label="Format seçenekleri"></div>
-
-      <label class="local-toggle">
-        <input type="checkbox" id="local-toggle">
-        <span>Önce sunucuyu dene</span>
-      </label>
-
-      <label class="proxy-label" for="proxy-select">İndirme yolu (proxy)</label>
-      <select id="proxy-select" class="proxy-select" aria-label="İndirme yolu (proxy)">
-        <option value="auto">Otomatik (hepsini dene)</option>
-        <option value="local">Sunucu (yt-dlp)</option>
-        <option value="provider">Alternatif sağlayıcı (yedek yol)</option>
-        <option value="piped-ducks">Piped · ducks.party</option>
-        <option value="piped-coffee">Piped · private.coffee</option>
-        <option value="invidious">Invidious (ses ağırlıklı)</option>
-        <option value="cobalt">Cobalt</option>
-      </select>
-
-      <button type="button" id="download-btn" class="download-btn" aria-label="Seçili formatı indir">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        <span id="download-btn-text">İNDİR</span>
-      </button>
-      <button type="button" id="queue-add-btn" class="queue-add-btn" aria-label="Bu videoyu indirme kuyruğuna ekle">+ Kuyruğa ekle</button>
-      <p id="download-note" class="download-note"></p>
-    </section>
-
-    <section id="playlist-section" class="result glass playlist-section" hidden aria-live="polite">
-      <p class="playlist-kicker">Playlist</p>
-      <h2 id="playlist-title" class="playlist-title">Playlist bulundu</h2>
-      <p id="playlist-summary" class="meta-line"></p>
-      <p id="playlist-truncated-note" class="playlist-note" hidden></p>
-      <div class="playlist-actions">
-        <button type="button" id="playlist-select-all-btn" class="btn-secondary small-btn">Tümünü seç</button>
-        <button type="button" id="playlist-select-none-btn" class="btn-secondary small-btn">Hiçbirini seçme</button>
-      </div>
-      <div id="playlist-list" class="playlist-list"></div>
-      <button type="button" id="playlist-add-btn" class="download-btn">Seçilenleri kuyruğa ekle</button>
-      <p class="download-note">Öğeler; Otomatik/Video/Ses/Altyazı/Kapak modunuz ve varsayılan kalite/bitrate/altyazı dili ile kuyruğa eklenir. Kuyruk sunucu üzerinden çalışır.</p>
-    </section>
   </section>
 
-  <section id="queue-section" class="how glass queue-section">
-    <h2>Kuyruk</h2>
-    <p class="queue-intro">Kuyruk sunucu üzerinden çalışır.</p>
-    <label class="queue-label" for="bulk-input">Toplu link <small>(her satıra bir link)</small></label>
-    <textarea id="bulk-input" class="bulk-input" rows="4" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
-    <div class="queue-toolbar">
-      <button type="button" id="bulk-add-btn" class="btn-secondary">Listeyi ekle</button>
-      <button type="button" id="queue-start-btn" class="btn-primary">Kuyruğu başlat</button>
+  <!-- Özellikler -->
+  <section id="ozellikler" class="section wrap">
+    <div class="sec-head">
+      <h2>Özellikler</h2>
+      <p>Planlanan özellikler; arayüz iskeletleri hazır, motorlar geliştirme aşamasında.</p>
     </div>
-    <p id="queue-note" class="queue-note" role="alert" hidden></p>
-    <div id="queue-list" class="queue-list"></div>
-    <p id="queue-empty" class="empty-note">Kuyruk boş.</p>
+    <div class="features-grid">
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+        <h3>Kuyruk &amp; Playlist</h3>
+        <p>Birden çok linki sıraya koyup toplu indirme planı yapma hedefi; kuyruk ekranı iskelette hazır.</p>
+        <span class="tag">Geliştiriliyor</span>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 12h4M6 16h7M14 16h4M14 12h2"/></svg></span>
+        <h3>Altyazı &amp; Kapak</h3>
+        <p>Analiz edilen videodan altyazı ve kapak görseli alma planı; bu modlar iskelette pasif işaretli.</p>
+        <span class="tag">Yakında</span>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+        <h3>Sunucusuz çalışır</h3>
+        <p>Uygulamalar indirmeyi kendi cihazında yapar; bu site üzerinden sunucudan dosya indirilmez.</p>
+        <span class="tag">Geliştiriliyor</span>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+        <h3>Açık kaynak</h3>
+        <p>Kod ve sürümler GitHub’da açık; APK ve Windows kurulumu Releases üzerinden yayımlanır. <a href="https://github.com/synxeren2/zoink" target="_blank" rel="noopener">Depoyu aç</a>.</p>
+        <span class="tag">v0.1.0 yayımlandı</span>
+      </article>
+    </div>
   </section>
 
-  <p id="desteklenen" class="services-line">YouTube · TikTok · Instagram · X · SoundCloud · Vimeo …</p>
+  <!-- Ekranlar -->
+  <section id="ekranlar" class="section wrap">
+    <div class="sec-head">
+      <h2>Ekranlar</h2>
+      <p>Android ve Windows iskelet ekranlarından mockup’lar — arayüzler hazır, motorlar sonraki fazlarda.</p>
+    </div>
 
-  <section id="gecmis" class="how glass">
-    <h2>Geçmiş</h2>
-    <div id="history-list" class="history-list"></div>
-    <p id="history-empty" class="empty-note">Henüz kayıt yok.</p>
-    <div class="modal-actions spread">
-      <button type="button" id="clear-history-btn" class="btn-danger">Geçmişi temizle</button>
+    <div class="screens-grid">
+      <figure class="screen-item">
+        <div class="phone-mock screen-phone" role="img" aria-label="Android ana analiz ekranı mockup’ı: zoink başlığı, link alanı, Yapıştır ve Analiz Et butonları, Video ve Ses çipleri (Altyazı ve Kapak pasif) ile Ana, Kuyruk, Geçmiş alt navigasyonu.">
+          <div class="phone-screen" aria-hidden="true">
+            <div class="ph-status"><span>21:47</span><span class="ph-status-icons"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="ph-battery"><i></i></span></span></div>
+            <div class="ph-appbar"><img src="assets/logo.svg" alt="" width="28" height="28"><span>zoink<b>.</b></span></div>
+            <div class="ph-body">
+              <p class="ph-title">Linki yapıştır. Zoink’la.</p>
+              <p class="ph-sub">YouTube linkini aşağıya yapıştır, modu seç, Analiz Et’e bas.</p>
+              <div class="ph-field"><span class="ph-field-label">YouTube linki yapıştır</span><span class="ph-field-value">youtube.com/watch?v=...</span></div>
+              <div class="ph-actions"><span class="ph-btn ph-btn-ghost">Yapıştır</span><span class="ph-btn ph-btn-lime">Analiz Et</span></div>
+              <p class="ph-label">Mod</p>
+              <div class="ph-chips">
+                <span class="ph-chip selected"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6"/></svg>Video</span>
+                <span class="ph-chip">Ses</span>
+                <span class="ph-chip disabled">Altyazı</span>
+                <span class="ph-chip disabled">Kapak</span>
+              </div>
+              <p class="ph-note">Altyazı ve Kapak bu fazda pasif; sonraki fazlarda açılacak.</p>
+              <p class="ph-note">watch, shorts ve youtu.be linkleri desteklenir.</p>
+            </div>
+            <div class="ph-nav">
+              <span class="ph-nav-item selected"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 9.5V21h14V9.5"/></svg></span>Ana</span>
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Kuyruk</span>
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Geçmiş</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><h3>Ana analiz</h3><p>Link alanı, mod çipleri ve Analiz Et — Altyazı/Kapak pasif.</p></figcaption>
+      </figure>
+
+      <figure class="screen-item">
+        <div class="phone-mock screen-phone" role="img" aria-label="Android Kuyruk ekranı mockup’ı: zoink başlığı, ortada maskot, Henüz bir şey yok ve kuyruk boş açıklaması, altta Kuyruk sekmesi seçili navigasyon.">
+          <div class="phone-screen" aria-hidden="true">
+            <div class="ph-status"><span>21:47</span><span class="ph-status-icons"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="ph-battery"><i></i></span></span></div>
+            <div class="ph-appbar"><img src="assets/logo.svg" alt="" width="28" height="28"><span>zoink<b>.</b></span></div>
+            <div class="ph-empty">
+              <img src="assets/logo.svg" alt="" width="84" height="84">
+              <p class="ph-empty-title">Henüz bir şey yok</p>
+              <p class="ph-empty-text">Kuyruk boş. Analiz edilen linkler burada sıraya girecek; sonuç motoru Faz B’de bağlanacak.</p>
+            </div>
+            <div class="ph-nav">
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 9.5V21h14V9.5"/></svg></span>Ana</span>
+              <span class="ph-nav-item selected"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Kuyruk</span>
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Geçmiş</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><h3>Kuyruk</h3><p>Kuyruk boş durumu — maskot ve tek cümlelik yönlendirme.</p></figcaption>
+      </figure>
+
+      <figure class="screen-item">
+        <div class="phone-mock screen-phone" role="img" aria-label="Android Geçmiş ekranı mockup’ı: zoink başlığı, ortada maskot, Henüz bir şey yok ve henüz indirilen bir şey yok açıklaması, altta Geçmiş sekmesi seçili navigasyon.">
+          <div class="phone-screen" aria-hidden="true">
+            <div class="ph-status"><span>21:47</span><span class="ph-status-icons"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="ph-battery"><i></i></span></span></div>
+            <div class="ph-appbar"><img src="assets/logo.svg" alt="" width="28" height="28"><span>zoink<b>.</b></span></div>
+            <div class="ph-empty">
+              <img src="assets/logo.svg" alt="" width="84" height="84">
+              <p class="ph-empty-title">Henüz bir şey yok</p>
+              <p class="ph-empty-text">Henüz indirilen bir şey yok. Tamamlanan indirmeler burada listelenecek; sonuç motoru Faz B’de bağlanacak.</p>
+            </div>
+            <div class="ph-nav">
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 9.5V21h14V9.5"/></svg></span>Ana</span>
+              <span class="ph-nav-item"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Kuyruk</span>
+              <span class="ph-nav-item selected"><span class="ph-nav-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Geçmiş</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><h3>Geçmiş</h3><p>Geçmiş boş durumu — tamamlanan indirmeler burada listelenecek.</p></figcaption>
+      </figure>
+    </div>
+
+    <figure class="screen-win">
+      <div class="win-mock" role="img" aria-label="Windows uygulaması ekranı mockup’ı: başlık çubuğunda zoink ve pencere kontrolleri, maskot ve pasif bağlantı alanı, Araçları kontrol et butonu, yt-dlp 2026.12.12 ve ffmpeg N-129927 araç satırları.">
+        <div aria-hidden="true">
+          <div class="win-titlebar">
+            <img src="assets/favicon.svg" alt="" width="18" height="18"><span>zoink</span>
+            <span class="win-controls"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="8" height="8"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l8 8M10 2l-8 8"/></svg></span>
+          </div>
+          <div class="win-body">
+            <div class="win-hero">
+              <img src="assets/mascot.svg" alt="" width="320" height="240">
+              <p class="win-app-title">zoink<span class="dot">.</span></p>
+              <p class="win-hint">Masaüstü iskeleti: indirme motoru henüz yok. Bu ekran yalnızca gömülü araçların çalıştığını kanıtlar.</p>
+            </div>
+            <div class="win-pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+              <span class="win-pill-text">Bağlantı alanı — indirme motoru sonraki adımda</span>
+              <span class="win-pill-btn">Araçları kontrol et</span>
+            </div>
+            <p class="win-note">URL alanı bu iskelette pasiftir; buton bağlantıyı indirmez, yalnızca yt-dlp ve ffmpeg sürümlerini sorar.</p>
+            <div class="win-tools">
+              <div class="win-tools-head"><span>Kurulu araçlar</span><span class="win-tools-summary">2/2 araç hazır</span></div>
+              <div class="win-tool-row"><span class="win-tool-name">yt-dlp</span><span class="win-tool-status">2026.12.12 · gömülü sidecar</span></div>
+              <div class="win-tool-row"><span class="win-tool-name">ffmpeg</span><span class="win-tool-status">N-129927-g09108af8f4 · gömülü sidecar</span></div>
+              <p class="win-tools-note">İki araç da çalışıyor. İndirme motoru bir sonraki adımda bu komutların üstüne kurulacak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><h3>Windows — araç kontrolü</h3><p>Masaüstü iskeleti: maskot, pasif bağlantı alanı ve gömülü araç sürümleri.</p></figcaption>
+    </figure>
+  </section>
+
+  <!-- Alt CTA / İndirme -->
+  <section id="indir" class="cta-section wrap">
+    <div class="cta-card">
+      <img class="cta-mascot" src="assets/mascot.svg" alt="Zoink maskotu, patisini lime indirme butonunun üstüne koymuş oturuyor" width="320" height="240">
+      <h2>Hemen dene</h2>
+      <p class="cta-sub">v0.1.0 erken sürümünü indir. Arayüz iskeletleri hazır; indirme motorları geliştirme aşamasında.</p>
+      <div class="download-row">
+        <div class="dl-item">
+          <a class="btn-download btn-lime" href="https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-android-v0.1.0-debug.apk" aria-label="Zoink Android APK indir (v0.1.0)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Android için indir
+          </a>
+          <span class="dl-note">APK · v0.1.0</span>
+        </div>
+        <div class="dl-item">
+          <a class="btn-download btn-outline-download" href="https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-windows-v0.1.0-setup.exe" aria-label="Zoink Windows kurulumunu indir (v0.1.0)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Windows için indir
+          </a>
+          <span class="dl-note">121 MB · Windows 10/11</span>
+        </div>
+      </div>
+      <p class="cta-links"><a href="https://github.com/synxeren2/zoink" target="_blank" rel="noopener">GitHub deposu</a> · <a href="https://github.com/synxeren2/zoink/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 sürüm sayfası</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="foot-row">
-    <span class="logo small"><span class="logo-mark"><img src="assets/logo.svg" alt="" width="28" height="28"></span> zoink<b>.</b></span>
+    <span class="logo small"><span class="logo-mark"><img src="assets/logo.svg" alt="" width="28" height="28"></span><span>zoink<b>.</b></span><span class="foot-year">© <span id="year">2026</span></span></span>
     <nav class="foot-links" aria-label="Alt bilgi"><a href="#terms">Şartlar</a><a href="#terms">Gizlilik</a><a href="#terms">Hakkında</a></nav>
   </div>
   <details id="terms" class="terms">
@@ -176,8 +312,6 @@
   </details>
 </footer>
 
-<div id="toast-container" class="toasts" aria-live="polite"></div>
-
-<script src="app.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>

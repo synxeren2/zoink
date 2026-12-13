@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YouTube indir sitesi icin statik QA kontrolleri (sadece stdlib).
+"""Zoink landing sitesi icin statik QA kontrolleri (sadece stdlib).
 
 Kullanim:
     python tests/check_site.py
@@ -13,9 +13,36 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED_FILES = ["index.html", "style.css", "app.js", "backend/server.py"]
+REQUIRED_FILES = ["index.html", "style.css", "landing.js", "backend/server.py"]
 
+# Landing sayfası: üst bar hedefleri + Ekranlar/İndirme bölümleri + footer {year} + şartlar
 REQUIRED_IDS = [
+    "ust",
+    "ozellikler",
+    "ekranlar",
+    "indir",
+    "year",
+    # Faz 4: şartlar/gizlilik bölümü (landing'de AYNEN korunur)
+    "terms",
+]
+
+# Ayarlar arayuzu + eski indirme UI'i kaldirildi: su id'ler index.html'de OLMAMALI
+FORBIDDEN_IDS = [
+    "settings-btn",
+    "settings-modal",
+    "quality-select",
+    "audio-format-select",
+    "audio-bitrate-select",
+    "filename-input",
+    "set-use-local",
+    "cobalt-api-input",
+    "cobalt-key-input",
+    "subtitle-lang-select",
+    "close-settings-btn",
+    "reset-settings-btn",
+    "save-settings-btn",
+    # Landing donusumu: eski indirme arayuzu id'leri (form/sonuc/kuyruk/playlist/gecmis/proxy)
+    "url-form",
     "url-input",
     "paste-btn",
     "clear-btn",
@@ -26,11 +53,10 @@ REQUIRED_IDS = [
     "video-title",
     "video-author",
     "format-grid",
+    "selected-info",
     "download-btn",
-    "history-list",
-    "clear-history-btn",
-    "toast-container",
-    # Faz 2: kuyruk + playlist bolumu
+    "local-toggle",
+    "proxy-select",
     "queue-section",
     "queue-list",
     "queue-empty",
@@ -47,27 +73,9 @@ REQUIRED_IDS = [
     "playlist-select-all-btn",
     "playlist-select-none-btn",
     "playlist-add-btn",
-    # Ek gorev: indirme yolu (proxy) secici
-    "proxy-select",
-    # Faz 4: şartlar/gizlilik bölümü
-    "terms",
-]
-
-# Ayarlar arayuzu kaldirildi: su id'ler index.html'de OLMAMALI
-FORBIDDEN_IDS = [
-    "settings-btn",
-    "settings-modal",
-    "quality-select",
-    "audio-format-select",
-    "audio-bitrate-select",
-    "filename-input",
-    "set-use-local",
-    "cobalt-api-input",
-    "cobalt-key-input",
-    "subtitle-lang-select",
-    "close-settings-btn",
-    "reset-settings-btn",
-    "save-settings-btn",
+    "history-list",
+    "clear-history-btn",
+    "toast-container",
 ]
 
 results = []  # (status, name, detail)
@@ -150,15 +158,24 @@ def main():
     else:
         record("PASS", "style.css bos degil", f"{len(css)} karakter")
 
-    # 4) app.js icinde "noembed" ve "youtube" geciyor mu?
-    js = contents.get("app.js")
-    for keyword in ("noembed", "youtube"):
-        if js is None:
-            record("FAIL", f'app.js icinde "{keyword}"', "dosya yok/okunamadi")
-        elif keyword in js.lower():
-            record("PASS", f'app.js icinde "{keyword}"')
-        else:
-            record("FAIL", f'app.js icinde "{keyword}"', "bulunamadi")
+    # 4) Landing: landing.js var, indirme mantigi (noembed) yok; index.html landing.js'e bagli, app.js yok
+    js = contents.get("landing.js")
+    if js is None:
+        record("FAIL", "landing.js indirme mantigi kaldirildi (noembed yok)", "dosya yok/okunamadi")
+    elif "noembed" in js.lower():
+        record("FAIL", "landing.js indirme mantigi kaldirildi (noembed yok)", "noembed hala landing.js'de")
+    else:
+        record("PASS", "landing.js indirme mantigi kaldirildi (noembed yok)")
+    if html is None:
+        record("FAIL", "index.html landing.js'e bagli (app.js yok)", "index.html yok/okunamadi")
+    elif 'src="landing.js"' in html and "app.js" not in html:
+        record("PASS", "index.html landing.js'e bagli (app.js yok)")
+    else:
+        record("FAIL", "index.html landing.js'e bagli (app.js yok)", "landing.js script etiketi yok veya app.js hala var")
+    if (base / "app.js").is_file():
+        record("FAIL", "Eski app.js kaldirildi", "app.js hala var")
+    else:
+        record("PASS", "Eski app.js kaldirildi")
 
     # 5) backend/server.py python compile oluyor mu?
     server_path = base / "backend" / "server.py"
@@ -193,23 +210,8 @@ def main():
         else:
             record("FAIL", f"backend/server.py: {label}", "bulunamadi")
 
-    # 5c) Faz 2: app.js job/info istemci uclari var mi?
-    faz2_checks = [
-        ("/api/jobs", "/api/jobs istemcisi"),
-        ("/api/info", "/api/info istemcisi"),
-        ("Kuyruğa ekle", "Kuyruğa ekle butonu metni (app.js/index.html)"),
-        ("proxyMethod", "proxyMethod ayari (proxy secici)"),
-        ("piped-ducks", "piped-ducks secenegi"),
-        ("downloadViaSingleBrowserDirect", "tek host dali"),
-    ]
-    faz2_haystack = (js or "") + "\n" + (html or "")
-    for needle, label in faz2_checks:
-        if js is None:
-            record("FAIL", f"Faz 2: {label}", "app.js yok/okunamadi")
-        elif needle in faz2_haystack:
-            record("PASS", f"Faz 2: {label}")
-        else:
-            record("FAIL", f"Faz 2: {label}", "bulunamadi")
+    # 5c) Faz 2 frontend istemci kontrolleri landing donusumunde kaldirildi
+    # (indirme arayuzu yok; backend job/info kontrolleri 5b'de aynen kaldi).
 
     # 5d) Faz 3: backend subtitle/thumbnail job argumanlari + coklu site dogrulama
     faz3_backend_checks = [
@@ -240,28 +242,8 @@ def main():
     else:
         record("PASS", "Faz 3 backend: eski 400 stub'i kaldirildi")
 
-    # 5e) Faz 3: frontend tur kartlari + generic akis + job ile tekil indirme
-    faz3_frontend_checks = [
-        ('data-mode="subtitle"', "Altyazi sekmesi (index.html)"),
-        ('data-mode="thumbnail"', "Kapak sekmesi (index.html)"),
-        ("settings.subtitleLang", "settings.subtitleLang saklaniyor"),
-        ('kind: "subtitle"', "subtitle formati karti"),
-        ('kind: "thumbnail"', "thumbnail formati karti"),
-        ("downloadViaJob", "tekil job indirme yardimcisi"),
-        ("isYouTube: false", "generic current isaretli"),
-        ("Altyazı/kapak sunucu üzerinden indirilir", "altyazı/kapak job notu"),
-        ("genericCandidateUrl", "generic URL adayi yardimcisi"),
-        ("item.thumb", "gecmis thumb kullanimi"),
-        ("jobPayloadForFormat", "kind'e gore job govdesi kurucu"),
-    ]
-    faz3_haystack = (js or "") + "\n" + (html or "")
-    for needle, label in faz3_frontend_checks:
-        if js is None:
-            record("FAIL", f"Faz 3 frontend: {label}", "dosya yok/okunamadi")
-        elif needle in faz3_haystack:
-            record("PASS", f"Faz 3 frontend: {label}")
-        else:
-            record("FAIL", f"Faz 3 frontend: {label}", "bulunamadi")
+    # 5e) Faz 3 frontend kontrolleri landing donusumunde kaldirildi
+    # (backend subtitle/thumbnail kontrolleri 5d'de aynen kaldi).
 
     # 5f) Faz 4: IP hiz limiti + sure/boyut sinirlari + TRUST_PROXY + sartlar bolumu
     faz4_backend_checks = [
@@ -359,23 +341,8 @@ def main():
             record("PASS", f"Zorla saglayici backend: {label}")
         else:
             record("FAIL", f"Zorla saglayici backend: {label}", "bulunamadi")
-    forced_frontend_checks = [
-        ('value="provider"', "proxy-select provider secenegi (index.html)"),
-        ("Alternatif sağlayıcı (yedek yol)", "provider etiketi (index.html/app.js, markasiz)"),
-        ('provider: { label: "Alternatif sağlayıcı (yedek yol)" }', "PROXY_METHODS provider kaydi (app.js)"),
-        ("onlyProvider", "tekil onlyProvider gonderimi (app.js)"),
-        ("forceProvider", "kuyruk forceProvider gonderimi (app.js)"),
-        ("payload.forceProvider = true", "kuyruk payload'ina forceProvider ekleme (app.js)"),
-        ("item.proxyMethod", "kuyruk oge snapshot proxyMethod alani (app.js)"),
-    ]
-    forced_haystack = (js or "") + "\n" + (html or "")
-    for needle, label in forced_frontend_checks:
-        if js is None or html is None:
-            record("FAIL", f"Zorla saglayici frontend: {label}", "dosya yok/okunamadi")
-        elif needle in forced_haystack:
-            record("PASS", f"Zorla saglayici frontend: {label}")
-        else:
-            record("FAIL", f"Zorla saglayici frontend: {label}", "bulunamadi")
+    # Zorla saglayici frontend kontrolleri landing donusumunde kaldirildi
+    # (proxy secici yok; backend kontrolleri yukarida aynen kaldi).
     for needle, label in [
         ("onlyProvider", "README: onlyProvider"),
         ("forceProvider", "README: forceProvider"),
@@ -385,8 +352,9 @@ def main():
         else:
             record("FAIL", f"Zorla saglayici dokuman: {label}", "bulunamadi")
 
-    # 5h) Zoink rebrand: marka/service adi + ZOINK_FILE marker + ytindir_* anahtarlari korunur
+    # 5h) Zoink rebrand: marka/service adi + ZOINK_FILE marker korunur
     # (harici saglayici YOINKTOOLS_BASE_URL / yoink.tools adlari AYNEN kalir, bakilmez).
+    # Landing JS'i localStorage kullanmaz: eski ytindir_* anahtarlari artik aranmaz.
     rebrand_checks = []
     if server_src is not None:
         rebrand_checks += [
@@ -396,7 +364,7 @@ def main():
         ]
     if html is not None:
         rebrand_checks += [
-            ("<title>Zoink — Video İndir</title>", "index title Zoink (index.html)"),
+            ("<title>Zoink — Linki yapıştır. Zoink’la.</title>", "index title Zoink landing (index.html)"),
             ("zoink<b>.</b>", "marka kilidi zoink. (index.html)"),
         ]
     for needle, label in rebrand_checks:
@@ -409,10 +377,10 @@ def main():
         record("PASS", "Zoink rebrand: eski yoink-backend service adi kalmadi")
     else:
         record("FAIL", "Zoink rebrand: eski yoink-backend service adi kalmadi", "hala var/yok")
-    if js is not None and '"ytindir_settings_v1"' in js and '"ytindir_history_v1"' in js:
-        record("PASS", "Zoink rebrand: localStorage ytindir_* anahtarlari korunuyor (app.js)")
+    if js is not None and "ytindir_settings_v1" not in js and "localStorage" not in js:
+        record("PASS", "Landing: landing.js localStorage/indirme anahtari kullanmiyor")
     else:
-        record("FAIL", "Zoink rebrand: localStorage ytindir_* anahtarlari korunuyor (app.js)", "bulunamadi")
+        record("FAIL", "Landing: landing.js localStorage/indirme anahtari kullanmiyor", "bulunamadi/eski anahtar var")
 
     # 6) assets/favicon.svg var mi?
     favicon = base / "assets" / "favicon.svg"
@@ -428,7 +396,7 @@ def main():
     else:
         record("FAIL", "Dosya var: assets/favicon.svg", "bulunamadi")
 
-    # 6b) Sadelestirme (Cobalt tarzi): maskot dosyasi + hero'da gorunur buyuk baslik yok
+    # 6b) Landing hero: maskot dosyasi + gorunur buyuk baslik (sr-only degil)
     mascot = base / "assets" / "mascot.svg"
     if mascot.is_file():
         try:
@@ -443,29 +411,59 @@ def main():
         record("FAIL", "Dosya var: assets/mascot.svg", "bulunamadi")
     if html is None:
         record("FAIL", "Hero: 'tek tikla indirin' basligi kaldirildi", "index.html yok/okunamadi")
-        record("FAIL", "Hero: sr-only h1 + mascot img", "index.html yok/okunamadi")
+        record("FAIL", "Hero: gorunur h1 + mascot img", "index.html yok/okunamadi")
     else:
         if "tek tıkla indirin" in html:
             record("FAIL", "Hero: 'tek tikla indirin' basligi kaldirildi", "baslik metni hala index.html'de")
         else:
             record("PASS", "Hero: 'tek tikla indirin' basligi kaldirildi")
-        if "assets/mascot.svg" in html and '<h1 class="sr-only">Zoink — video indir</h1>' in html:
-            record("PASS", "Hero: sr-only h1 + mascot img")
+        if "assets/mascot.svg" in html and "<h1>Linki yapıştır. Zoink’la.</h1>" in html:
+            record("PASS", "Hero: gorunur h1 + mascot img")
         else:
-            record("FAIL", "Hero: sr-only h1 + mascot img", "mascot img veya sr-only h1 yok")
+            record("FAIL", "Hero: gorunur h1 + mascot img", "mascot img veya gorunur h1 yok")
 
-    # 7) Faz 2 genel kontrol: app.js'teki tum $("#...") ID referanslari index.html'de var mi?
+    # 6c) Landing kontrolleri: release linkleri, mockup siniflari, ekran bolumu, durust rozetler
+    landing_checks = [
+        ("https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-android-v0.1.0-debug.apk",
+         "Landing: Android APK release linki (index.html)"),
+        ("https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-windows-v0.1.0-setup.exe",
+         "Landing: Windows setup release linki (index.html)"),
+        ("https://github.com/synxeren2/zoink/releases/tag/v0.1.0",
+         "Landing: v0.1.0 release sayfasi linki (index.html)"),
+        ('id="ekranlar"', "Landing: Ekranlar bolumu id=ekranlar (index.html)"),
+        ('id="ozellikler"', "Landing: Ozellikler bolumu id=ozellikler (index.html)"),
+        ('id="indir"', "Landing: Indirme CTA bolumu id=indir (index.html)"),
+        ('class="phone-mock', "Landing: telefon mockup sinifi phone-mock (index.html)"),
+        ("win-mock", "Landing: Windows pencere mockup sinifi win-mock (index.html)"),
+        ("ph-nav", "Landing: telefon alt navigasyon sinifi ph-nav (index.html)"),
+        ("win-tools", "Landing: Windows Kurulu araclar sinifi win-tools (index.html)"),
+        ("2026.12.12", "Landing: Windows mockup yt-dlp pini 2026.12.12 (index.html)"),
+        ("N-129927", "Landing: Windows mockup ffmpeg pini N-129927 (index.html)"),
+        ("Örnek video başlığı", "Landing: telefon mockup ornek sonuc karti (index.html)"),
+        ("Geliştiriliyor", "Landing: ozellik kartlarinda gelistiriliyor rozeti (index.html)"),
+        ("Yakında", "Landing: ozellik kartlarinda yakinda rozeti (index.html)"),
+        ("Hemen dene", "Landing: alt CTA basligi Hemen dene (index.html)"),
+    ]
+    for needle, label in landing_checks:
+        if html is None:
+            record("FAIL", label, "index.html yok/okunamadi")
+        elif needle in html:
+            record("PASS", label)
+        else:
+            record("FAIL", label, "bulunamadi")
+
+    # 7) Landing genel kontrol: landing.js'teki tum $("#...") ID referanslari index.html'de var mi?
     if js is None or html is None:
-        record("FAIL", "app.js $() ID referanslari HTML'de var", "app.js/index.html yok/okunamadi")
+        record("FAIL", "landing.js $() ID referanslari HTML'de var", "landing.js/index.html yok/okunamadi")
     else:
         referenced = sorted(set(re.findall(r"""\$\(\s*["']#([A-Za-z0-9_-]+)["']\s*\)""", js)))
         html_ids = set(re.findall(r"""\bid\s*=\s*["']([^"']+)["']""", html))
         missing = [i for i in referenced if i not in html_ids]
         if missing:
             for mid in missing:
-                record("FAIL", f"app.js ID referansi: #{mid}", "index.html'de yok")
+                record("FAIL", f"landing.js ID referansi: #{mid}", "index.html'de yok")
         else:
-            record("PASS", "app.js $() ID referanslari HTML'de karsilaniyor", f"{len(referenced)} benzersiz id")
+            record("PASS", "landing.js $() ID referanslari HTML'de karsilaniyor", f"{len(referenced)} benzersiz id")
 
     # Ozet
     total = len(results)

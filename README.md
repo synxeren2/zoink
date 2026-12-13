@@ -4,42 +4,29 @@
 
 > **Linki yapıştır. Zoink'la.**
 
-YouTube linkini yapıştır, format ve kaliteyi seç, indir. Koyu temalı, basit bir indirme arayüzü.
+`zoink-app.vercel.app` artık bir **tanıtım (landing) sitesi**dir: kökteki `index.html` + `style.css`, Android ve Windows uygulamalarını tanıtır. Eski tarayıcı indirme arayüzü (URL formu, sonuç kartı, proxy seçici, format ızgarası, kuyruk/playlist/geçmiş bölümleri ve `app.js` indirme mantığı) kaldırıldı; sayfa artık yalnızca `landing.js` yükler (footer yılı). Backend ile Android (`android/`) ve Windows (`desktop/`) iskeletleri bu dönüşümden etkilenmedi; aşağıdaki eski web/backend bölümleri dondurulmuş başvurular olarak durur.
 
-Arayüz Cobalt tarzında sadeleştirildi: büyük tanıtım başlığı, özellik kartları ve "Nasıl çalışır?" bölümü kaldırıldı; bunların yerine hero'da maskot (`assets/mascot.svg`) duruyor. Kuyruk, playlist, geçmiş ve işlevsel akışlar aynen korundu; ayarlar arayüzü kaldırıldı (değerler sabit varsayılanlardan gelir, eski localStorage kayıtları sessizce birleştirilmeye devam eder — önceden girilmiş Cobalt instance/anahtarı çalışmaya devam eder).
+İndirme butonları GitHub Release **v0.1.0** asset'lerine bağlanır:
 
-## Özellikler
+- **Android APK:** https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-android-v0.1.0-debug.apk
+- **Windows kurulumu:** https://github.com/synxeren2/zoink/releases/download/v0.1.0/zoink-windows-v0.1.0-setup.exe (121 MB · Windows 10/11)
+- **Sürüm sayfası:** https://github.com/synxeren2/zoink/releases/tag/v0.1.0
 
-- Shorts, Watch ve `youtu.be` link desteği
-- MP4 kalite seçenekleri
-- MP3 ses indirme (bitrate seçimiyle)
-- İndirme geçmişi
-- Sabit varsayılan ayarlar (kalite/ses/altyazı dili; eski kayıt merge'i sürer)
-- Toplu indirme kuyruğu (yerel sunucu ile) ve playlist seçim ekranı (Faz 2)
-- Altyazı (.srt) ve kapak görseli indirme (Faz 3, yerel sunucu job'ıyla)
-- Çoklu site desteği (Faz 3): yt-dlp'nin desteklediği siteler yerel sunucu üzerinden
-- Herkese açık site sertleştirmesi (Faz 4): IP başına hız limiti, süre/boyut sınırları, kullanım şartları/gizlilik bölümü ve VPS yayın rehberi
-- Alternatif sağlayıcı fallback'i: yt-dlp bir YouTube video/ses işinde başarısız olursa backend bir kez alternatif sağlayıcı dener (moov/ses doğrulaması geçer ve dosya hazır olursa); `PROVIDER_FALLBACK=0` ile kapatılır — ayrıntılar [`backend/README_BACKEND.md`](backend/README_BACKEND.md) → "Sağlayıcı fallback'i"
-- Elle seçilebilir alternatif sağlayıcı yolu: proxy seçicisindeki **Alternatif sağlayıcı (yedek yol)** seçeneği yt-dlp'yi hiç denemeden yerel sunucu üzerinden doğrudan sağlayıcıya gider (yalnızca YouTube video/ses; `onlyProvider=1` / `forceProvider:true`) — ayrıntılar backend README → "Zorla sağlayıcı modu"
+> **Dürüst not:** v0.1.0 erken bir sürümdür. Android (Faz A) ve Windows (Faz C) arayüz iskeletleri yayımlandı; indirme motorları (Faz B/C) geliştirme aşamasındadır. Sitedeki özellik kartları bu yüzden "Geliştiriliyor" / "Yakında" rozetleri taşır.
 
-## Tarayıcıdan doğrudan indirme (backend çalıştırmadan)
+## Sitede neler var
 
-Sunucu çalıştırmadan da indirme denenir. Sıralama: yerel sunucu (açtıysanız) → **tarayıcıdan doğrudan yöntem** → kayıtlı Cobalt instance'ınız (varsa) → varsayılan Cobalt (son çare). Doğrudan yöntem, 11 Aralık 2026'da canlı test edilerek seçildi (ayrıntılar ve kanıtlar: [`docs/alternatif-indirme.md`](docs/alternatif-indirme.md)):
+- **Hero:** CSS ile kurulmuş telefon + Windows pencere mockup'ları (PNG yerine HTML div'leriyle; Android `ZoinkApp` ana ekranı ve `desktop/ui` iskeletiyle aynı metin ve düğmeler: Yapıştır / Analiz Et, Video/Ses/Altyazı/Kapak çipleri, Ana/Kuyruk/Geçmiş navigasyonu; Windows'ta maskot, pasif bağlantı alanı, "Araçları kontrol et" ve pinli araç satırları — yt-dlp `2026.12.12`, ffmpeg `N-129927-g09108af8f4`)
+- **Özellikler:** Kuyruk & Playlist, Altyazı & Kapak, Sunucusuz çalışır, Açık kaynak kartları (her birinde durum rozeti)
+- **Ekranlar:** Ana analiz / Kuyruk boş / Geçmiş boş telefon mockup'ları ve ayrı geniş Windows araç-kontrol kartı
+- **İndirme (CTA):** maskot pozu + iki platform butonu + GitHub ve sürüm sayfası bağlantıları
+- **Şartlar:** `#terms` details bölümü aynen korundu (telif iletişim adresindeki PLACEHOLDER notu dahil)
 
-- **Video:** Piped API (`pipedapi.ducks.party`, yedek `api.piped.private.coffee`) üzerinden yalnızca **ses kanallı (muxed)** format seçilir; bu instance'larda muxed tavanı **360p MP4**'tür. Daha yüksek kalite istenirse en yüksek sesli format indirilir ve ekranda not düşülür.
-- **Ses:** Invidious API (`yt.chocolatemoo53.com`) üzerinden yalnızca ses akımı seçilir; dosya MP3'e çevrilmez, gerçek uzantısıyla (örn. M4A) ve gerçek bitrate notuyla indirilir.
-- Instance'lardan biri düşerse sıradakine geçilir; hepsi olmazsa uygulama Cobalt katmanına ve ardından dürüst hata mesajına döner. Halka açık instance'lar zaman zaman yavaşlayabilir veya YouTube bot engeline takılabilir.
-- **Hız notu:** Tarayıcı yöntemiyle her host önce küçük bir hız ölçümüyle (probe) denenir, en hızlıdan başlanır; indirme sırasında hız çok düşerse o host bırakılıp sıradakine geçilir ve ilerleme ekranda gösterilir. Yine de bu proxy'ler paylaşımlıdır ve hızları **garanti edilemez** (bazen çok yavaş olabilirler) — ayrıca video tavanı 360p'dir. Hız ve üst kalite için yerel sunucu yolunu kullanın (YouTube CDN'den doğrudan, sınırsız).
+Mockup yaklaşımı: gerçek cihaz ekran görüntüsü yerine CSS mockup'ları kullanıldı (kullanıcının telefonu `adb devices` çıktısında görünmedi); ayrıntılar [`assets/screenshots/README.md`](assets/screenshots/README.md) içindedir.
 
-### İndirme yolu (proxy) seçimi
+## Yerel önizleme
 
-Sonuç kartındaki **İndirme yolu (proxy)** seçicisinden tekil indirmede kullanılacak yolu seçebilirsiniz: **Otomatik** dışındaki seçenekler yalnızca o yolu (yerel sunucu, **Alternatif sağlayıcı (yedek yol)**, tek bir Piped/Invidious hostu veya Cobalt instance'ınız) dener ve hata verirse diğerlerine düşmeden nedeni söyler. **Alternatif sağlayıcı** yolu yerel sunucu üzerinden çalışır: yt-dlp hiç denenmeden doğrudan sağlayıcıya gidilir (tekilde legacy `onlyProvider=1`), yalnızca YouTube video/ses işlerinde geçerlidir; altyazı/kapak her zaman yerel job yoluyla iner (proxy yok sayılır). Halka açık proxy hostları YouTube bot engelinde 500/hata verebilir; bu videolarda kesin yol, `python backend/server.py` ile çalıştırdığınız yerel sunucudur (yt-dlp). Kuyruk her durumda yerel sunucuyla çalışır; öğe kuyruğa eklendiği anda o anki proxy seçimi öğeye snapshot'lanır ve yalnızca **Alternatif sağlayıcı** snapshot'lı öğeler kuyruk başlatıldığında `forceProvider:true` ile gönderilir, diğerleri normal yerel job olarak gider.
-
-## Hızlı başlangıç
-
-### a) Sadece ön yüz
-
-Klasör içinde:
+Landing statik bir sitedir; kök dizinde:
 
 ```bash
 npx serve .
@@ -49,16 +36,12 @@ python -m http.server 5173
 
 Sonra tarayıcıdan http://localhost:5173 adresini açın.
 
-> Not: Tarayıcıdan doğrudan indirmede Cobalt API sınırı olabilir. Sorunsuz indirme için aşağıdaki backend yolunu kullanın.
-
-### b) Gerçek indirme (önerilen)
+Backend (dondurulmuş referans; landing sayfası kullanmaz):
 
 ```bash
 pip install yt-dlp
 python backend/server.py
 ```
-
-Sonra tarayıcıdan http://localhost:8000 adresini açın.
 
 ## Toplu indirme kuyruğu ve playlist (Faz 2)
 
@@ -177,15 +160,16 @@ Güvenlik notları: **8000 portunu firewall'da yalnızca vekile/yerel erişime a
 
 ```
 youtube-indir/
-├── index.html
+├── index.html          # landing (tanıtım sitesi)
 ├── style.css
-├── app.js
+├── landing.js          # yalnızca footer yılı (eski app.js kaldırıldı)
 ├── backend/
-│   └── server.py
+│   └── server.py       # dondurulmuş referans
 ├── assets/
 │   ├── favicon.svg
 │   ├── logo.svg
-│   └── mascot.svg
+│   ├── mascot.svg
+│   └── screenshots/    # CSS mockup notu (gerçek screencap yoksa bkz. README.md)
 └── docs/
 ```
 
