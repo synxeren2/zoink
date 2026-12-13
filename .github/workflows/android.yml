@@ -59,23 +59,29 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      # 429 gibi geçici Maven hatalarına karşı 3 denemeli tekrar (aynı runner'da
+      # Gradle önbelleği korunur; settings.gradle.kts'te Google aynası da var).
       - name: Unit tests
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew :app:testDebugUnitTest --stacktrace
-          else
-            gradle :app:testDebugUnitTest --stacktrace
-          fi
+          if [ -f gradlew ]; then chmod +x gradlew; CMD="./gradlew"; else CMD="gradle"; fi
+          attempt=1
+          until $CMD :app:testDebugUnitTest --stacktrace; do
+            if [ "$attempt" -ge 3 ]; then exit 1; fi
+            attempt=$((attempt + 1))
+            echo "Tekrar deneniyor (deneme $attempt/3)..."
+            sleep 20
+          done
 
       - name: Build debug APK
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew :app:assembleDebug --stacktrace
-          else
-            gradle :app:assembleDebug --stacktrace
-          fi
+          if [ -f gradlew ]; then chmod +x gradlew; CMD="./gradlew"; else CMD="gradle"; fi
+          attempt=1
+          until $CMD :app:assembleDebug --stacktrace; do
+            if [ "$attempt" -ge 3 ]; then exit 1; fi
+            attempt=$((attempt + 1))
+            echo "Tekrar deneniyor (deneme $attempt/3)..."
+            sleep 20
+          done
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
