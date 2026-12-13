@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // NewPipeExtractor yalnızca JitPack'te yayımlanır (TeamNewPipe).
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

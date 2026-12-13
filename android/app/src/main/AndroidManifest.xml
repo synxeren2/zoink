@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Faz A iskeleti: izin yok (indirme motoru Faz B'de; INTERNET/ağ/servis izinleri o fazda eklenecek). -->
+    <!-- Faz B izinleri: ağ (analiz/indirme motoru), bildirim ve ön-plan servis.
+         Geniş depolama izni YOK (çıktı MediaStore ile yazılır, plan §3.4). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <application
+        android:name=".ZoinkApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="zoink"
@@ -27,6 +33,13 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- İndirme servisi: Android 14+ kurallarına uygun dataSync tipi.
+             Servis yalnızca kullanıcı İndir butonuna basınca başlatılır. -->
+        <service
+            android:name=".download.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
     </application>
 

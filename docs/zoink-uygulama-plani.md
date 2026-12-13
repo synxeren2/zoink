@@ -753,6 +753,13 @@ bu fazın kalanında yapılır, geçmezse §3.3'teki çıpa çalışır.
    simülasyonunda (bekletilmiş analiz) iş bir kez kendiliğinden yenilenip tamamlanır.
 5. Release APK (arm64) boyutu ölçülür ve yazılır; hedef <25 MB tutturulamazsa sapma
    gerekçesiyle kabul edilir ya da çıpa gözden geçirilir.
+6. **Tüm çözünürlükler ve ses bitrateleri, tahmini boyutlarıyla listelenir** (kullanıcı
+   isteği, Faz B turunda eklendi): extractor verisindeki her farklı yükseklik için en iyi
+   uyumlu aday (MP4 birleştirilir çifti ve/veya progressive doğrudan seçenek) ve her farklı
+   ses bitrate/codec kombinasyonu (m4a/opus/webm ayrımıyla) satır satır sunulur; her satırda
+   boyut gösterilir — `contentLength` biliniyorsa kesin, bilinmiyorsa bitrate×süre ile
+   yaklaşık (`~` ile işaretli), ikisi de yoksa "boyut bilinmiyor" (uydurma sayı yok).
+   Varsayılan seçim: 720p çifti (yoksa ≤720 en yüksek), ses en yüksek m4a.
 
 **Çıpa (dönüş) şartları:** mad.1 veya 2 üretilemiyorsa, ya da prototip 3. günde hâlâ
 çıktısızsa → Yol 2'ye (youtubedl-android) dönüş kararı verilir, Faz B kriterleri
@@ -764,6 +771,19 @@ Yol 2'ye göre ("ffmpeg birleştirmesiyle aynı iki video, aynı track doğrulam
 **Kapsam:** `desktop/` Tauri v2 projesi, statik UI (`ui/`) mevcut web diliyle,
 Rust job yöneticisi + `invoke`/`emit` köprüsü, yt-dlp + ffmpeg sidecar'lar (x64),
 sürükle-bırak link, iptal, klasör seçimi. Ayarlardan yt-dlp sürümü bilgisi + ilk güncelleme akışı (§3.5).
+Format listesi sınırlı basamaklı değildir: yt-dlp format listesindeki **tüm çözünürlükler ve
+tüm ses bitrate/codec kombinasyonları**, her satırda tahmini boyutla (`filesize` kesin;
+yoksa `filesize_approx` yaklaşık ve `~` işaretli; ikisi de yoksa "boyut bilinmiyor") listelenir.
+**Playlist toplu indirme:** playlist linki analizde öğe listesi + seçim (tümü/hiçbiri/tek tek)
+sunar; seçilen öğeler kuyruğa girer ve eşzamanlılık ayarına bağlı olarak birden çok iş çalışır.
+**Altyazı/kapak gömme:** indirme sırasında altyazı dil seçimiyle videoya gömme
+(`--embed-subs` mantığı) ve MP3'e kapak gömme (`--embed-thumbnail`); ayrı `.srt` indirme
+zaten web Faz 3'te vardır, Windows'ta gömme esastır. **Tepsi modu + bildirim:** pencere
+kapatma davranışı seçeneği (tepsiye küçült), indirmeler arka planda sürer, bitince Windows
+toast bildirimi; tepsi menüsünde Göster/Çıkış. **Hız limiti + eşzamanlılık:** Ayarlar UI'ında
+hız limiti (KB/s, yt-dlp `--limit-rate`) ve aynı anda çalışan indirme sayısı (örn. 1–3) seçimi,
+kalıcı saklama. Sonraki adaylar (Faz C dışı, kapsam dışı): kesit indirme, tarayıcı çerezleri,
+SponsorBlock.
 Maskot (§4.6): `.ico` paketi (16…256) üretilip `tauri.conf.json`'a bağlanır; üst barda küçük logo,
 About görünümünde maskot pozu; ana görünümde büyük hero pozu **kullanılmaz** (öneri §4.6.2).
 
@@ -778,6 +798,20 @@ About görünümünde maskot pozu; ana görünümde büyük hero pozu **kullanı
    (Bu madde Faz C'de "çalışıyor" demosuyla, otomatik test şartı aranmadan kabul edilir.)
 6. Kurulum boyutu (NSIS + sidecar'lar) ölçülür ve yazılır.
 7. Görev çubuğu/pencere ikonu doğru görünür; 16px basamak favicon sadeleştirmesiyle çamura dönmeden okunur (§4.6.4).
+8. **Tüm çözünürlükler ve ses bitrateleri, tahmini boyutlarıyla listelenir:** yt-dlp format
+   listesinden (`filesize`/`filesize_approx`) her çözünürlük ve her ses kombinasyonu satır
+   satır sunulur; yaklaşık boyutlar `~` ile işaretlenir, bilinmeyen boyutta sayı uydurulmaz.
+9. **Playlist toplu indirme:** küçük gerçek bir playlist ile seçimli toplu indirme kanıtı
+   (en az 2 öğe); öğe seçimi (tümü/hiçbiri/tek tek) çalışır, seçilenler kuyruğa girer,
+   iptal öğe (item) bazında çalışır.
+10. **Altyazı/kapak gömme:** gömülü altyazılı MP4'te ffprobe ile subtitle stream kanıtı;
+    MP3'te ID3 APIC/cover kanıtı.
+11. **Tepsi modu + bildirim:** indirme sürerken pencere kapatılıp tepsiye küçültülür,
+    indirme arka planda sürmeye devam eder ve bitince Windows toast bildirimi gelir;
+    tepsi menüsünden Göster/Çıkış canlı demo/kanıtla gösterilir.
+12. **Hız limiti + eşzamanlılık:** limit uygulanınca hızın tavanı aştığı log/ölçüm notuyla
+    gözlemlenir; eşzamanlı iş sayısının gerçekten sınırladığı doğrulanır; iki ayar da
+    kalıcı saklanır.
 
 ### Faz D — Paylaşılan kuyruk/geçmiş cilası + ikonlar
 

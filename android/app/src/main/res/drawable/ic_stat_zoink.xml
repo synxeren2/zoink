@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bildirim küçük ikonu (plan §4.6.2): favicon kedi başının tek renk dolu
+  silüeti. Bildirim ikonunda yalnızca alfa kanalı anlamlıdır; sistem rengi
+  kendisi boyar. Detay (çizgi/bıyık/lime ok) statü çubuğunda okunmadığı
+  için silüete indirgendi.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:pathData="M7.5,4L6,12C5.2,17 9,22 16,22C23,22 26.8,17 26,12L24.5,4L21,8.8C18.6,10.3 13.4,10.3 11,8.8Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M9,20C7.7,24.6 9,28 13,28.9H19C23,28 24.3,24.6 23,20C19.5,18.7 12.5,18.7 9,20Z"
+        android:fillColor="#FFFFFF" />
+</vector>

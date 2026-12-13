@@ -63,4 +63,13 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+
+    // Faz B indirme motoru: NewPipeExtractor (JitPack, sürüm pinli v0.27.1 — plan §3.3'teki
+    // son stabil; JitPack build durumu "ok" doğrulandı) + OkHttp.
+    // NewPipeExtractor GPL-3.0'dır; bkz. kök LICENSE ve android/README.md.
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.27.1")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    testImplementation("junit:junit:4.13.2")
 }

@@ -1,11 +1,11 @@
 package app.zoink.ui
 
-import android.net.Uri
 import java.util.Locale
 
 /**
- * Basit YouTube URL doğrulama (Faz A): yalnızca video kimliği çıkarır.
- * Gerçek analiz motoru Faz B'de bağlanacaktır; burada ağ çağrısı yoktur.
+ * Basit YouTube URL doğrulama: yalnızca video kimliği çıkarır.
+ * Saf Kotlin ile yazıldı (android.net.Uri yok) — böylece JVM birim
+ * testlerinde de doğrulanabilir. Ağ çağrısı yoktur.
  */
 object YoutubeUrl {
 
@@ -25,17 +25,31 @@ object YoutubeUrl {
         if (text.isEmpty()) return null
         if (videoIdPattern.matches(text)) return text
 
-        // Şemasız yazılan linklerde Uri host'u göremediği için https:// ekle.
-        val withScheme =
-            if (text.contains("://")) text else "https://$text"
-
-        val uri = try {
-            Uri.parse(withScheme)
-        } catch (_: Exception) {
-            return null
+        // Şema (varsa) ve baştaki "//" atılır; kalan "host/yol?kuyruk" biçiminde işlenir.
+        var rest = text
+        val schemeIdx = rest.indexOf("://")
+        if (schemeIdx >= 0) {
+            rest = rest.substring(schemeIdx + 3)
+        } else if (rest.startsWith("//")) {
+            rest = rest.substring(2)
         }
-        val host = uri.host?.lowercase(Locale.US) ?: return null
-        val segments = uri.pathSegments.orEmpty().filter { it.isNotBlank() }
+
+        val slashIdx = rest.indexOf('/')
+        if (slashIdx < 0) return null
+
+        val host = rest.substring(0, slashIdx)
+            .substringBefore(':')
+            .lowercase(Locale.US)
+        val afterHost = rest.substring(slashIdx) // "/watch?v=<id>&..." veya "/shorts/<id>?..."
+        val pathPart = afterHost.substringBefore('?').substringBefore('#')
+        val queryPart = afterHost.substringAfter('?', "").substringBefore('#')
+        val segments = pathPart.split('/').filter { it.isNotBlank() }
+
+        fun queryParam(name: String): String? =
+            queryPart.split('&').firstNotNullOfOrNull { pair ->
+                val kv = pair.split('=', limit = 2)
+                if (kv.size == 2 && kv[0] == name) kv[1] else null
+            }
 
         val candidate: String? = when {
             host == "youtu.be" || host.endsWith(".youtu.be") -> segments.firstOrNull()
@@ -44,7 +58,7 @@ object YoutubeUrl {
                 host == "youtube-nocookie.com" ||
                 host.endsWith(".youtube-nocookie.com") -> {
                 when {
-                    uri.path == "/watch" -> uri.getQueryParameter("v")
+                    pathPart == "/watch" -> queryParam("v")
                     segments.size >= 2 && segments[0] in setOf("shorts", "embed", "live", "v") ->
                         segments[1]
                     else -> null
