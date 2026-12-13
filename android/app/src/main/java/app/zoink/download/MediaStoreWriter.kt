@@ -10,8 +10,8 @@ import java.io.File
 import java.io.IOException
 
 /**
- * Bitmiş dosyayı MediaStore'a yazar: video Downloads/Zoink (video/*),
- * ses Music/Zoink (audio/*). Geniş depolama izni istenmez (plan §3.4).
+ * Bitmiş dosyayı MediaStore'a yazar: video Downloads/Zoink, ses Music/Zoink.
+ * Geniş depolama izni istenmez (plan §3.4).
  */
 object MediaStoreWriter {
 

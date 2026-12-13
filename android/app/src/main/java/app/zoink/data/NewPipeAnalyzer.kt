@@ -9,7 +9,6 @@ import app.zoink.domain.parseHeight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.stream.AudioStream
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.VideoStream
@@ -26,7 +25,7 @@ class NewPipeAnalyzer {
     suspend fun analyze(canonicalYoutubeUrl: String): VideoInfo = withContext(Dispatchers.IO) {
         NewPipeInit.init()
         withTimeout(ANALYZE_TIMEOUT_MS) {
-            val info = NewPipe.getService(0).getStreamInfo(canonicalYoutubeUrl)
+            val info = StreamInfo.getInfo(canonicalYoutubeUrl)
             info.toDomain()
         }
     }
